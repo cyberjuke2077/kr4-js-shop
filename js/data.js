@@ -67,3 +67,7 @@ const products = [
 function findProduct(id) {
   return products.find((product) => product.id === id);
 }
+
+function getProductStatus(product) {
+  return product.isAvailable ? 'В наличии' : 'Нет в наличии';
+}

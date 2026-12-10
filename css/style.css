@@ -627,17 +627,33 @@ h2 {
 .product-details__price { margin-block: .8rem; font-size: 1.7rem; font-weight: 650; }
 .stock, .product-details__stock { color: var(--success); margin: 0 0 .7rem; font-weight: 500; }
 .stock--unavailable { color: var(--error); }
-.product-details__specs { margin-top: 1.4rem; }
-.product-details__specs dl { margin: 0; }
-.product-details__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .8rem;
+.product-details__specs {
+  width: 100%;
+  margin-top: 1.4rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.product-details__specs caption {
+  margin-bottom: .85rem;
+  text-align: left;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+.product-details__specs th,
+.product-details__specs td {
   padding: .65rem 0;
   border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
 }
-.product-details__row dt { color: var(--muted); }
-.product-details__row dd { margin: 0; }
+.product-details__specs th {
+  width: 46%;
+  padding-right: .8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
 
 .product-preview {
   width: min(44rem, calc(100% - 2rem));

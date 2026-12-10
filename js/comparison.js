@@ -67,7 +67,7 @@ function createComparisonTableBody(items) {
   const values = [
     ['Цена', items.map((item) => formatPrice(item.price))],
     ['Категория', items.map((item) => productCategories[item.category])],
-    ['Наличие', items.map((item) => item.isAvailable ? 'В наличии' : 'Нет в наличии')],
+    ['Наличие', items.map(getProductStatus)],
     ...[...labels].map((label) => [label, specs.map((entries) => entries.get(label) ?? '-')]),
   ];
 

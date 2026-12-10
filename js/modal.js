@@ -10,7 +10,7 @@ function openPreview(product) {
   const link = productPreview.querySelector('#preview-link');
   link.href = getProductUrl(product);
   const availability = productPreview.querySelector('#preview-stock');
-  availability.textContent = product.isAvailable ? 'В наличии' : 'Нет в наличии';
+  availability.textContent = getProductStatus(product);
   availability.classList.toggle('stock--unavailable', !product.isAvailable);
   productPreview.querySelector('#preview-actions').replaceChildren(createProductActions(product));
   productPreview.showModal();
