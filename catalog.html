@@ -12,6 +12,7 @@
   <script src="js/cart.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/comparison.js" defer></script>
+  <script src="js/favorites.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/product-demo.js" defer></script>
@@ -29,6 +30,7 @@
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li><a class="site-nav__link" href="compare.html">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
+          <li><a class="site-nav__link" href="favorites.html">Избранное <span class="site-nav__count" data-favorite-count hidden>0</span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
         </ul>
@@ -42,7 +44,10 @@
       <a href="index.html">Главная</a>
       <span aria-current="page">Каталог</span>
     </nav>
-    <h1 class="page-title">Каталог</h1>
+    <div class="section__heading page-heading">
+      <h1 class="page-title">Каталог</h1>
+      <a href="bundle.html">Подобрать комплект →</a>
+    </div>
 
     <form class="catalog-controls" id="catalog-filters" role="search" aria-label="Поиск и фильтрация товаров">
       <div>
@@ -51,22 +56,45 @@
       </div>
       <div>
         <label class="field-label" for="catalog-category">Категория</label>
-        <select class="field-control" id="catalog-category">
+        <select class="field-control" id="catalog-category" name="category">
           <option value="">Все категории</option>
         </select>
       </div>
       <div>
         <label class="field-label" for="catalog-sort">Сортировка</label>
-        <select class="field-control" id="catalog-sort">
+        <select class="field-control" id="catalog-sort" name="sort">
           <option value="">По умолчанию</option>
           <option value="price-asc">Сначала дешевле</option>
           <option value="price-desc">Сначала дороже</option>
           <option value="title">По названию</option>
         </select>
       </div>
+      <div class="catalog-controls__options">
+        <fieldset class="catalog-prices">
+          <legend class="field-label">Цена, ₽</legend>
+          <div class="catalog-prices__fields">
+            <label>
+              <span class="field-label">От</span>
+              <input class="field-control" id="catalog-min-price" name="minPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
+            </label>
+            <label>
+              <span class="field-label">До</span>
+              <input class="field-control" id="catalog-max-price" name="maxPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
+            </label>
+          </div>
+        </fieldset>
+        <label class="catalog-available">
+          <input type="checkbox" name="availableOnly">
+          <span>Только в наличии</span>
+        </label>
+        <p class="form-message form-message--error" id="catalog-price-error" role="status"></p>
+      </div>
     </form>
 
-    <p class="catalog-count" id="catalog-count" role="status"></p>
+    <div class="catalog-results">
+      <p class="catalog-count" id="catalog-count" role="status"></p>
+      <button class="text-button" type="button" id="catalog-clear" hidden>Сбросить фильтры</button>
+    </div>
     <div class="products-grid" id="catalog-products"></div>
 
     <div class="empty-state" id="catalog-empty" hidden>
@@ -100,7 +128,9 @@
           <h2 id="footer-help">Покупателям</h2>
           <ul>
             <li><a href="compare.html">Сравнение товаров</a></li>
+            <li><a href="bundle.html">Подбор комплекта</a></li>
             <li><a href="order.html">Оформление заявки</a></li>
+            <li><a href="history.html">История заявок</a></li>
             <li><a href="contacts.html#help">Частые вопросы</a></li>
             <li><a href="contacts.html">Контакты</a></li>
           </ul>

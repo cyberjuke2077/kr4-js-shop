@@ -16,13 +16,12 @@ function validateField(field) {
 
 function completeOrder(form, success, feedback) {
   const name = form.elements.namedItem('name').value.trim();
-  const { quantity, total } = getCartTotals(readCart());
-  if (quantity > 0) {
-    const error = saveCart({ items: [], promo: '' });
-    if (error) {
-      feedback.textContent = error;
-      return;
-    }
+  const cart = readCart();
+  const { quantity, total } = getCartTotals(cart);
+  const error = saveOrder(cart);
+  if (error) {
+    feedback.textContent = error;
+    return;
   }
 
   const orderTotal = quantity ? ` Сумма заявки ${formatPrice(total)}.` : '';

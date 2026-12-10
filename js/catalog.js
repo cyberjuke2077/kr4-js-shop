@@ -38,7 +38,7 @@ function createProductCard(product, headingTag) {
   renderProductPrice(price, product);
   const details = createNode('div', 'product-card__details');
   details.append(category, heading, description, price, createProductActions(product));
-  card.append(preview, details);
+  card.append(preview, details, createFavoriteButton(product));
 
   if (!product.isAvailable || product.oldPrice) {
     const badge = createNode('span', 'product-card__badge', product.isAvailable ? 'Скидка' : 'Нет в наличии');
@@ -48,45 +48,64 @@ function createProductCard(product, headingTag) {
   return card;
 }
 
-function initCatalog(form) {
-  const search = form.querySelector('#catalog-search');
-  const category = form.querySelector('#catalog-category');
-  const sort = form.querySelector('#catalog-sort');
-  const grid = document.querySelector('#catalog-products');
-  const count = document.querySelector('#catalog-count');
-  const empty = document.querySelector('#catalog-empty');
-  const reset = document.querySelector('#catalog-reset');
+function readCatalogPrices({ minPrice, maxPrice }) {
+  const min = minPrice.valueAsNumber;
+  const max = maxPrice.valueAsNumber;
+  const badMin = !minPrice.validity.valid;
+  const badMax = !maxPrice.validity.valid;
+  const reversed = min > max;
+  const feedback = document.querySelector('#catalog-price-error');
+  const error = badMin || badMax ? 'Цена должна быть числом от 0 ₽.' : '';
+  feedback.textContent = error || (reversed ? 'Цена «От» должна быть не выше цены «До».' : '');
 
-  for (const [value, title] of Object.entries(productCategories)) {
-    category.append(new Option(title, value));
+  for (const [field, invalid] of [[minPrice, badMin], [maxPrice, badMax]]) {
+    if (invalid || reversed) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
   }
+  if (error || reversed) return { lower: 0, upper: Infinity };
+  return { lower: Number.isNaN(min) ? 0 : min, upper: Number.isNaN(max) ? Infinity : max };
+}
+
+function renderCatalog(fields) {
+  const { search, category, sort, minPrice, maxPrice, availableOnly } = fields;
+  const query = normalizeSearch(search.value);
+  const { lower, upper } = readCatalogPrices(fields);
+  const matches = products.filter((item) => normalizeSearch(item.title).includes(query)
+    && (!category.value || item.category === category.value)
+    && item.price >= lower && item.price <= upper
+    && (!availableOnly.checked || item.isAvailable));
+  if (Object.hasOwn(catalogSorters, sort.value)) matches.sort(catalogSorters[sort.value]);
+
+  document.querySelector('#catalog-products').replaceChildren(...matches.map((product) => createProductCard(product, 'h2')));
+  document.querySelector('#catalog-count').textContent = `Найдено: ${matches.length} из ${products.length}`;
+  document.querySelector('#catalog-empty').hidden = matches.length > 0;
+  const filtersActive = search.value || category.value || sort.value || minPrice.value || maxPrice.value
+    || availableOnly.checked || minPrice.validity.badInput || maxPrice.validity.badInput;
+  document.querySelector('#catalog-clear').hidden = !filtersActive;
+}
+
+function initCatalog(form) {
+  const { search, category, sort, minPrice, maxPrice, availableOnly } = form.elements;
+  const render = () => renderCatalog(form.elements);
+  for (const [value, title] of Object.entries(productCategories)) category.append(new Option(title, value));
   const chosenCategory = new URLSearchParams(location.search).get('category');
   if (Object.hasOwn(productCategories, chosenCategory)) category.value = chosenCategory;
 
-  function render() {
-    const query = normalizeSearch(search.value);
-    const matches = products.filter((item) => normalizeSearch(item.title).includes(query)
-      && (!category.value || item.category === category.value));
-    if (Object.hasOwn(catalogSorters, sort.value)) matches.sort(catalogSorters[sort.value]);
-    grid.replaceChildren(...matches.map((product) => createProductCard(product, 'h2')));
-    count.textContent = `Найдено: ${matches.length} из ${products.length}`;
-    empty.hidden = matches.length > 0;
-  }
-
-  search.addEventListener('input', render);
-  category.addEventListener('change', render);
-  sort.addEventListener('change', render);
+  for (const field of [search, minPrice, maxPrice]) field.addEventListener('input', render);
+  for (const field of [category, sort, availableOnly]) field.addEventListener('change', render);
   form.addEventListener('submit', (event) => event.preventDefault());
-  reset.addEventListener('click', () => {
+  function reset() {
     form.reset();
     render();
     search.focus();
-  });
+  }
+  document.querySelector('#catalog-reset').addEventListener('click', reset);
+  document.querySelector('#catalog-clear').addEventListener('click', reset);
   render();
 }
 
 function renderHomeProducts(grid) {
-  const featured = [2, 3, 5, 8].map(findProduct);
+  const featured = [9, 3, 11, 12].map(findProduct);
   grid.append(...featured.map((product) => createProductCard(product, 'h3')));
   const categories = document.querySelector('#home-categories');
   for (const [value, title] of Object.entries(productCategories)) {

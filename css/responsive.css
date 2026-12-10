@@ -11,6 +11,7 @@
 @media (min-width: 40rem) {
   :root { --page-gutter: 1.5rem; }
   .catalog-controls { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .catalog-controls__options { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: end; }
   .preview__content { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .site-footer__columns { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
   .site-footer__brand { grid-column: auto; }
@@ -28,10 +29,12 @@
   .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-details,
   .shop-layout { grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1.65rem; }
+  .bundle-layout:has(#bundle-summary[hidden]) { grid-template-columns: minmax(0, 42rem); }
+  .history-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 64rem) {
   .site-header__inner {
     min-height: 4.65rem;
     grid-template-columns: 1fr max-content max-content;

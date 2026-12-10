@@ -39,7 +39,7 @@ function renderProductPrice(container, product) {
   }
 }
 
-function createProductActions(product, { compare = true } = {}) {
+function createProductActions(product, { compare = true, favorite = false } = {}) {
   const actions = createNode('div', 'product-actions');
   actions.dataset.productActions = '';
   const buttons = createNode('div', 'product-actions__buttons');
@@ -53,6 +53,7 @@ function createProductActions(product, { compare = true } = {}) {
   feedback.setAttribute('role', 'status');
   buttons.append(button);
   if (compare) buttons.append(createComparisonButton(product));
+  if (favorite) buttons.append(createFavoriteButton(product));
   actions.append(buttons, feedback);
   return actions;
 }
@@ -84,7 +85,7 @@ function initSiteMenu() {
   const header = document.querySelector('.site-header');
   const menu = document.querySelector('#site-menu');
   const toggle = document.querySelector('#menu-toggle');
-  const desktop = window.matchMedia('(min-width: 56rem)');
+  const desktop = window.matchMedia('(min-width: 64rem)');
 
   function setOpen(open) {
     toggle.setAttribute('aria-expanded', String(open));

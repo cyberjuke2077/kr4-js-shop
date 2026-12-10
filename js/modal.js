@@ -12,7 +12,7 @@ function openPreview(product) {
   const availability = productPreview.querySelector('#preview-stock');
   availability.textContent = getProductStatus(product);
   availability.classList.toggle('stock--unavailable', !product.isAvailable);
-  productPreview.querySelector('#preview-actions').replaceChildren(createProductActions(product));
+  productPreview.querySelector('#preview-actions').replaceChildren(createProductActions(product, { favorite: true }));
   productPreview.showModal();
 }
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подбор товаров для рабочего места по бюджету.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Подбор комплекта - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/comparison.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/bundle.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="compare.html">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
+          <li><a class="site-nav__link" href="favorites.html">Избранное <span class="site-nav__count" data-favorite-count hidden>0</span></a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+        </ul>
+      </nav>
+      <a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-current="page">Подбор комплекта</span>
+    </nav>
+    <h1>Подбор комплекта</h1>
+    <div class="shop-layout bundle-layout">
+      <form class="panel bundle-form" id="bundle-form" novalidate>
+        <div class="bundle-form__budget">
+          <label class="field-label" for="bundle-budget">Бюджет, ₽</label>
+          <input class="field-control" id="bundle-budget" name="budget" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 6000" required aria-describedby="bundle-budget-error">
+          <p class="form-message form-message--error" id="bundle-budget-error" role="status"></p>
+        </div>
+        <fieldset class="bundle-choices" aria-describedby="bundle-kinds-error">
+          <legend class="field-label">Что нужно для рабочего места?</legend>
+          <div class="bundle-kinds" id="bundle-kinds"></div>
+          <p class="form-message form-message--error" id="bundle-kinds-error" role="status"></p>
+        </fieldset>
+        <button class="button button--primary" type="submit" id="bundle-submit" disabled>Подобрать комплект</button>
+        <p class="form-message form-message--error" id="bundle-status" role="status"></p>
+        <noscript><p>Для подбора комплекта включи JavaScript.</p></noscript>
+      </form>
+
+      <section class="panel" id="bundle-summary" aria-labelledby="bundle-heading" hidden>
+        <h2 id="bundle-heading">Подходящий комплект</h2>
+        <ul class="bundle-items" id="bundle-items"></ul>
+        <dl class="cart-totals" role="status">
+          <div class="cart-totals__final"><dt>Итого</dt><dd id="bundle-total"></dd></div>
+          <div><dt>Остаток бюджета</dt><dd id="bundle-balance"></dd></div>
+        </dl>
+        <button class="button button--primary panel__action" type="button" id="bundle-add">Весь комплект в корзину</button>
+        <p class="form-message bundle-feedback" id="bundle-add-feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__columns">
+        <div class="site-footer__brand">
+          <a class="site-header__logo site-footer__logo" href="index.html">Shop<span>Project</span></a>
+          <p>Аксессуары для работы и учёбы.</p>
+          <a class="site-footer__catalog-link" href="catalog.html">Открыть каталог <span aria-hidden="true">→</span></a>
+        </div>
+
+        <nav class="site-footer__links" aria-labelledby="footer-catalog">
+          <h2 id="footer-catalog">Каталог</h2>
+          <ul>
+            <li><a href="catalog.html?category=input">Клавиатуры и мыши</a></li>
+            <li><a href="catalog.html?category=audio">Звук</a></li>
+            <li><a href="catalog.html?category=video">Видео и свет</a></li>
+            <li><a href="catalog.html?category=desk">Рабочее место</a></li>
+          </ul>
+        </nav>
+
+        <nav class="site-footer__links" aria-labelledby="footer-help">
+          <h2 id="footer-help">Покупателям</h2>
+          <ul>
+            <li><a href="compare.html">Сравнение товаров</a></li>
+            <li><a href="bundle.html">Подбор комплекта</a></li>
+            <li><a href="order.html">Оформление заявки</a></li>
+            <li><a href="history.html">История заявок</a></li>
+            <li><a href="contacts.html#help">Частые вопросы</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>Учебный проект - Белячков Артём, ЭФБО-11-25</p>
+        <a class="site-footer__top-link" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

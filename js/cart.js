@@ -2,15 +2,18 @@ const CART_KEY = 'shopproject.kr4.cart';
 const MAX_QUANTITY = 99;
 const PROMO_CODE = 'START10';
 
-function readCart() {
-  let saved;
+function readShopState() {
   try {
-    saved = JSON.parse(localStorage.getItem(CART_KEY));
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
   } catch (error) {
-    console.warn('Не удалось прочитать корзину ShopProject.', error);
+    console.warn('Не удалось прочитать данные ShopProject.', error);
   }
+  return {};
+}
 
-  const savedItems = Array.isArray(saved?.items) ? saved.items : [];
+function readCart(saved = readShopState()) {
+  const savedItems = Array.isArray(saved.items) ? saved.items : [];
   const items = [];
   for (const product of products) {
     const item = savedItems.find((entry) => entry?.id === product.id);
@@ -22,10 +25,11 @@ function readCart() {
   return { items, promo: items.length > 0 && saved.promo === PROMO_CODE ? PROMO_CODE : '' };
 }
 
-function saveCart(cart) {
+function saveCart(cart, orders = readShopState().orders) {
+  const history = Array.isArray(orders) ? orders : [];
   try {
-    if (cart.items.length > 0) {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    if (cart.items.length > 0 || history.length > 0) {
+      localStorage.setItem(CART_KEY, JSON.stringify({ ...cart, orders: history }));
     } else {
       localStorage.removeItem(CART_KEY);
     }
@@ -54,6 +58,34 @@ function updateCartQuantity(id, nextQuantity) {
   }
   if (cart.items.length === 0) cart.promo = '';
   return saveCart(cart);
+}
+
+function addCartItems(entries, { allowPartial = false } = {}) {
+  const cart = readCart();
+  let added = 0;
+  let skipped = 0;
+  for (const { id, quantity } of entries) {
+    const product = findProduct(id);
+    const existing = cart.items.find((item) => item.id === id);
+    const room = product?.isAvailable ? MAX_QUANTITY - (existing?.quantity ?? 0) : 0;
+    const accepted = Math.min(quantity, room);
+    if (accepted < quantity && !allowPartial) {
+      const error = product?.isAvailable
+        ? `В корзине может быть до ${MAX_QUANTITY} единиц товара «${product.title}».`
+        : 'Один из товаров закончился.';
+      return { added: 0, skipped: 0, error };
+    }
+
+    skipped += quantity - accepted;
+    if (accepted === 0) continue;
+    if (existing) existing.quantity += accepted;
+    else cart.items.push({ id, quantity: accepted });
+    added += accepted;
+  }
+  if (added === 0) return { added, skipped, error: 'Доступных позиций для добавления нет.' };
+
+  const error = saveCart(cart);
+  return error ? { added: 0, skipped: 0, error } : { added, skipped, error: '' };
 }
 
 function applyCartPromo(value) {

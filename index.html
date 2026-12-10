@@ -12,6 +12,7 @@
   <script src="js/cart.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/comparison.js" defer></script>
+  <script src="js/favorites.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/modal.js" defer></script>
 </head>
@@ -28,6 +29,7 @@
           <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li><a class="site-nav__link" href="compare.html">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
+          <li><a class="site-nav__link" href="favorites.html">Избранное <span class="site-nav__count" data-favorite-count hidden>0</span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
         </ul>
@@ -41,7 +43,10 @@
       <div class="hero__content">
         <h1 class="hero__title">Компьютерные аксессуары</h1>
         <p>Клавиатуры, звук и свет для рабочего стола.</p>
-        <a class="button button--primary" href="catalog.html">Открыть каталог</a>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html">Открыть каталог</a>
+          <a class="button hero__secondary" href="bundle.html">Подобрать комплект</a>
+        </div>
       </div>
       <a class="hero__visual" href="product.html?id=8" aria-label="Подставка для ноутбука">
         <img src="images/laptop-stand.jpg" srcset="images/laptop-stand-small.jpg 480w, images/laptop-stand.jpg 1000w" sizes="(min-width: 1248px) 619px, (min-width: 760px) calc((100vw - 48px) / 1.94), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" width="1000" height="750" alt="Складная алюминиевая подставка для ноутбука">
@@ -84,7 +89,9 @@
           <h2 id="footer-help">Покупателям</h2>
           <ul>
             <li><a href="compare.html">Сравнение товаров</a></li>
+            <li><a href="bundle.html">Подбор комплекта</a></li>
             <li><a href="order.html">Оформление заявки</a></li>
+            <li><a href="history.html">История заявок</a></li>
             <li><a href="contacts.html#help">Частые вопросы</a></li>
             <li><a href="contacts.html">Контакты</a></li>
           </ul>

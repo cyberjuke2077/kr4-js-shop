@@ -18,7 +18,7 @@ function renderProductPage(product) {
 
   const photo = document.querySelector('#product-photo');
   photo.append(createProductImage(product, 'product-details__image', detailImageSizes, 'eager'));
-  document.querySelector('#product-actions').append(createProductActions(product));
+  document.querySelector('#product-actions').append(createProductActions(product, { favorite: true }));
   const specs = document.querySelector('#product-specs');
   for (const [label, value] of product.specs) {
     const row = createNode('tr');
