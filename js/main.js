@@ -3,6 +3,7 @@ const priceFormatter = new Intl.NumberFormat('ru-RU', {
   currency: 'RUB',
   minimumFractionDigits: 0,
 });
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function formatPrice(price) {
   return priceFormatter.format(price);
@@ -48,6 +49,7 @@ function createProductActions(product, { compare = true, favorite = false } = {}
   button.dataset.addProduct = product.id;
   button.setAttribute('aria-label', `В корзину: ${product.title}`);
   button.disabled = !product.isAvailable;
+  button.prepend(createIcon('cart'));
 
   const feedback = createNode('p', 'product-actions__status');
   feedback.setAttribute('role', 'status');
@@ -62,23 +64,34 @@ function handleAddToCart(event) {
   const button = event.target.closest('[data-add-product]');
   if (!button || button.disabled) return;
 
-  const error = updateCartQuantity(Number(button.dataset.addProduct), (quantity) => quantity + 1);
+  const id = Number(button.dataset.addProduct);
+  const error = updateCartQuantity(id, (quantity) => quantity + 1);
   const feedback = button.closest('[data-product-actions]').querySelector('[role="status"]');
-  feedback.textContent = error || 'Товар в корзине';
   feedback.classList.toggle('form-message--error', Boolean(error));
+  feedback.textContent = error;
+  if (error) return;
+
+  const quantity = readCart().items.find((entry) => entry.id === id)?.quantity ?? 0;
+  const link = createNode('a', '', 'Открыть корзину');
+  link.href = 'cart.html';
+  feedback.append(createIcon('check'), `В корзине ${quantity} шт. `, link);
+  pulse(button.querySelector('.shop-icon'));
+}
+
+function pulse(element) {
+  if (reducedMotion.matches || !element.isConnected) return;
+  element.getAnimations().forEach((animation) => animation.cancel());
+  element.animate(
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }],
+    { duration: 300, easing: 'ease-out' },
+  );
 }
 
 function updateCounter(counter, value) {
   const label = String(value);
   if (counter.textContent === label) return;
   counter.textContent = label;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  counter.getAnimations().forEach((animation) => animation.cancel());
-  counter.animate(
-    [{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
-    { duration: 230, easing: 'ease-out' },
-  );
+  pulse(counter);
 }
 
 function initSiteMenu() {

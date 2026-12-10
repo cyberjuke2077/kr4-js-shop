@@ -16,6 +16,8 @@ function createFavoriteButton(product) {
   button.dataset.favoriteId = product.id;
   button.setAttribute('aria-label', `Избранное: ${product.title}`);
   button.setAttribute('aria-pressed', String(readFavorites().includes(product.id)));
+  button.title = 'Избранное';
+  button.append(createIcon('heart'));
   return button;
 }
 
@@ -25,7 +27,7 @@ function renderFavoriteProducts(grid, ids) {
   const buttons = [...grid.querySelectorAll('.favorite-toggle')];
   const previousIndex = buttons.indexOf(focused);
   empty.hidden = ids.length > 0;
-  grid.replaceChildren(...ids.map((id) => createProductCard(findProduct(id), 'h2')));
+  renderProductCards(grid, ids.map(findProduct), 'h2');
 
   if (previousIndex >= 0) {
     const remaining = grid.querySelectorAll('.favorite-toggle');
@@ -68,6 +70,7 @@ document.addEventListener('click', (event) => {
   const feedback = document.querySelector('#favorites-status')
     || button.closest('[data-product-actions], .product-card')?.querySelector('[role="status"]');
   const error = saveFavorites(selected ? ids.filter((entry) => entry !== id) : [...ids, id]);
+  if (!error) pulse(button.querySelector('.shop-icon'));
   if (feedback) {
     feedback.textContent = error || (selected ? 'Убрано из избранного.' : 'Сохранено в избранном.');
     feedback.classList.toggle('form-message--error', Boolean(error));

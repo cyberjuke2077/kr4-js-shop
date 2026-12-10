@@ -18,6 +18,7 @@ function normalizeSearch(value) {
 
 function createProductCard(product, headingTag) {
   const card = createNode('article', 'product-card');
+  card.dataset.productId = product.id;
   const preview = createNode('button', 'product-card__preview');
   preview.type = 'button';
   preview.dataset.previewProduct = product.id;
@@ -25,6 +26,7 @@ function createProductCard(product, headingTag) {
   preview.setAttribute('aria-haspopup', 'dialog');
   const previewLabel = createNode('span', 'product-card__preview-label', 'Быстрый просмотр');
   previewLabel.setAttribute('aria-hidden', 'true');
+  previewLabel.prepend(createIcon('eye'));
   preview.append(createProductImage(product, 'product-card__image', cardImageSizes), previewLabel);
 
   const category = createNode('p', 'product-card__category', productCategories[product.category]);
@@ -41,11 +43,31 @@ function createProductCard(product, headingTag) {
   card.append(preview, details, createFavoriteButton(product));
 
   if (!product.isAvailable || product.oldPrice) {
-    const badge = createNode('span', 'product-card__badge', product.isAvailable ? 'Скидка' : 'Нет в наличии');
+    const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+    const badge = createNode('span', 'product-card__badge', product.isAvailable ? `Скидка ${discount}%` : 'Нет в наличии');
     badge.classList.toggle('product-card__badge--muted', !product.isAvailable);
     card.append(badge);
   }
   return card;
+}
+
+const seenCards = new Set();
+const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.classList.add('card-enter');
+    seenCards.add(target.dataset.productId);
+    observer.unobserve(target);
+  }
+}, { threshold: 0.06 }) : null;
+
+function renderProductCards(grid, items, headingTag) {
+  for (const card of grid.children) cardObserver?.unobserve(card);
+  grid.replaceChildren(...items.map((item) => createProductCard(item, headingTag)));
+  if (!cardObserver || reducedMotion.matches) return;
+  for (const card of grid.children) {
+    if (!seenCards.has(card.dataset.productId)) cardObserver.observe(card);
+  }
 }
 
 function readCatalogPrices({ minPrice, maxPrice }) {
@@ -76,7 +98,7 @@ function renderCatalog(fields) {
     && (!availableOnly.checked || item.isAvailable));
   if (Object.hasOwn(catalogSorters, sort.value)) matches.sort(catalogSorters[sort.value]);
 
-  document.querySelector('#catalog-products').replaceChildren(...matches.map((product) => createProductCard(product, 'h2')));
+  renderProductCards(document.querySelector('#catalog-products'), matches, 'h2');
   document.querySelector('#catalog-count').textContent = `Найдено: ${matches.length} из ${products.length}`;
   document.querySelector('#catalog-empty').hidden = matches.length > 0;
   const filtersActive = search.value || category.value || sort.value || minPrice.value || maxPrice.value
@@ -106,7 +128,7 @@ function initCatalog(form) {
 
 function renderHomeProducts(grid) {
   const featured = [9, 3, 11, 12].map(findProduct);
-  grid.append(...featured.map((product) => createProductCard(product, 'h3')));
+  renderProductCards(grid, featured, 'h3');
   const categories = document.querySelector('#home-categories');
   for (const [value, title] of Object.entries(productCategories)) {
     const link = createNode('a', 'category-link', title);

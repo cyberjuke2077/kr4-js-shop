@@ -28,11 +28,13 @@ function saveComparison(ids) {
 }
 
 function createComparisonButton(product) {
-  const button = createNode('button', 'button button--secondary compare-toggle', 'Сравнить');
+  const button = createNode('button', 'button button--secondary compare-toggle');
   button.type = 'button';
   button.dataset.compareId = product.id;
   button.setAttribute('aria-pressed', String(readComparison().includes(product.id)));
   button.setAttribute('aria-label', `Сравнить: ${product.title}`);
+  button.title = 'Сравнить';
+  button.append(createIcon('compare'), createNode('span', 'compare-toggle__label', 'Сравнить'));
   return button;
 }
 
@@ -132,6 +134,7 @@ document.addEventListener('click', (event) => {
   const error = next.length > MAX_COMPARISON_PRODUCTS
     ? 'Можно сравнить до трёх товаров.'
     : saveComparison(next);
+  if (!error && !remove) pulse(button.querySelector('.shop-icon'));
   feedback.textContent = error || (selected ? 'Товар убран из сравнения.' : 'Добавлено к сравнению.');
   feedback.classList.toggle('form-message--error', Boolean(error));
 });

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/icons.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/comparison.js" defer></script>
   <script src="js/favorites.js" defer></script>
@@ -26,13 +27,13 @@
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li><a class="site-nav__link site-nav__link--active" href="compare.html" aria-current="page">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
-          <li><a class="site-nav__link" href="favorites.html">Избранное <span class="site-nav__count" data-favorite-count hidden>0</span></a></li>
+          <li><a class="site-nav__link site-nav__link--active" data-icon="compare" href="compare.html" aria-current="page">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
+          <li><a class="site-nav__link" data-icon="heart" href="favorites.html">Избранное <span class="site-nav__count" data-favorite-count hidden>0</span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
         </ul>
       </nav>
-      <a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a>
+      <a class="site-nav__link site-nav__link--cart" data-icon="cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a>
     </div>
   </header>
 
@@ -49,6 +50,7 @@
     <p class="form-message form-message--error" id="comparison-feedback" role="status"></p>
 
     <div class="empty-state" id="comparison-empty">
+      <span class="empty-state__symbol" data-icon="compare"></span>
       <h2>Список пока пуст</h2>
       <p>Нажми «Сравнить» на карточках в каталоге, чтобы сопоставить цены и характеристики.</p>
       <a class="button button--primary" href="catalog.html">Открыть каталог</a>
@@ -92,9 +94,9 @@
         <div class="site-footer__contact">
           <h2>Контакты</h2>
           <address class="shop-contact">
-            <p>Москва, проспект Вернадского, 78</p>
-            <p>Ежедневно с 10:00 до 20:00</p>
-            <p><a class="shop-contact__phone" href="tel:+79858717491">+7 (985) 871-74-91</a></p>
+            <p data-icon="pin">Москва, проспект Вернадского, 78</p>
+            <p data-icon="clock">Ежедневно с 10:00 до 20:00</p>
+            <p data-icon="phone"><a class="shop-contact__phone" href="tel:+79858717491">+7 (985) 871-74-91</a></p>
           </address>
         </div>
       </div>

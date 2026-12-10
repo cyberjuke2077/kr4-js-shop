@@ -1,6 +1,7 @@
 @media (max-width: 24rem) {
   .site-header__logo img { width: 1.55rem; height: 1.55rem; }
   .site-header__inner .site-nav__link--cart { padding-inline: .55rem; }
+  .site-nav__link--cart > .shop-icon { display: none; }
 }
 
 @media (max-width: 22rem) {
@@ -50,6 +51,12 @@
   }
 }
 
+@media (min-width: 64rem) and (max-width: 72rem) {
+  .site-header__inner { gap: .55rem; }
+  .site-nav__list .site-nav__link { padding-inline: .55rem; }
+  .site-nav__list .shop-icon { display: none; }
+}
+
 @media (min-width: 63rem) {
   .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero__content { min-height: 25.5rem; }
@@ -72,6 +79,24 @@
     to { opacity: 1; transform: none; }
   }
 
+  @keyframes card-arrival {
+    from { opacity: .7; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes confirm-tick {
+    from { stroke-dashoffset: 25; }
+    to { stroke-dashoffset: 0; }
+  }
+  .card-enter { animation: card-arrival .32s ease-out backwards; }
+  .card-enter:nth-child(4n + 2) { animation-delay: 35ms; }
+  .card-enter:nth-child(4n + 3) { animation-delay: 70ms; }
+  .card-enter:nth-child(4n) { animation-delay: 105ms; }
+  .card-enter:focus-within { animation: none; }
+  .product-actions__status .shop-icon path {
+    stroke-dasharray: 25;
+    animation: confirm-tick .28s ease-out;
+  }
+  .menu-toggle span::before, .menu-toggle span::after { transition: transform .18s ease; }
   .hero__content > *,
   .hero__visual,
   .page--home .categories,
