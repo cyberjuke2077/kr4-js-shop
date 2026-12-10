@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог компьютерных аксессуаров с поиском, фильтрацией и сортировкой.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Каталог - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-current="page">Каталог</span>
+    </nav>
+    <h1 class="page-title">Каталог</h1>
+
+    <form class="catalog-controls" id="catalog-filters" role="search" aria-label="Поиск и фильтрация товаров">
+      <div>
+        <label class="field-label" for="catalog-search">Поиск по названию</label>
+        <input class="field-control" id="catalog-search" name="search" type="search" autocomplete="off" placeholder="Например, клавиатура">
+      </div>
+      <div>
+        <label class="field-label" for="catalog-category">Категория</label>
+        <select class="field-control" id="catalog-category">
+          <option value="">Все категории</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="catalog-sort">Сортировка</label>
+        <select class="field-control" id="catalog-sort">
+          <option value="">По умолчанию</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="title">По названию</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="catalog-count" id="catalog-count" role="status"></p>
+    <div class="products-grid" id="catalog-products"></div>
+
+    <div class="empty-state" id="catalog-empty" hidden>
+      <h2>Товары не найдены</h2>
+      <p>Попробуй другой запрос или сбрось фильтры.</p>
+      <button class="button button--secondary" type="button" id="catalog-reset">Сбросить фильтры</button>
+    </div>
+    <noscript><p>Для работы каталога включи JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Учебный магазин ShopProject</p>
+      <p>Белячков Артём, ЭФБО-11-25</p>
+    </div>
+  </footer>
+  <dialog class="product-preview" id="product-preview" aria-labelledby="preview-title">
+    <form class="preview__close" method="dialog">
+      <button class="text-button" type="submit" autofocus>Закрыть</button>
+    </form>
+    <div class="preview__content">
+      <div id="preview-photo"></div>
+      <div class="preview__details">
+        <h2 id="preview-title"></h2>
+        <p id="preview-description"></p>
+        <p class="product-details__price" id="preview-price"></p>
+        <p class="stock" id="preview-stock"></p>
+        <div id="preview-actions"></div>
+        <a id="preview-link" href="product.html">Все характеристики</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

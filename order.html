@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Форма учебной заявки с проверкой имени, почты и телефона.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Оформление заявки - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart-page.js" defer></script>
+  <script src="js/validation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-current="page">Заявка</span>
+    </nav>
+    <h1>Оформление заявки</h1>
+    <p class="success-message" id="order-success" role="status" tabindex="-1" hidden></p>
+
+    <div class="shop-layout">
+      <form class="order-form panel" id="order-form" method="post" novalidate>
+        <h2>Контактные данные</h2>
+        <p class="order-form__note">Для учебной заявки используй тестовые контакты.</p>
+
+        <div class="order-form__field">
+          <label class="field-label" for="order-name">Имя</label>
+          <input class="field-control" id="order-name" name="name" type="text" autocomplete="given-name" minlength="2" maxlength="80" required aria-describedby="order-name-error" data-error="Введи имя длиной от 2 символов.">
+          <span class="order-form__error" id="order-name-error"></span>
+        </div>
+
+        <div class="order-form__field">
+          <label class="field-label" for="order-email">Электронная почта</label>
+          <input class="field-control" id="order-email" name="email" type="email" autocomplete="email" required aria-describedby="order-email-error" data-error="Введи адрес в формате name@example.com.">
+          <span class="order-form__error" id="order-email-error"></span>
+        </div>
+
+        <div class="order-form__field">
+          <label class="field-label" for="order-phone">Телефон</label>
+          <input class="field-control" id="order-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+7 (999) 123-45-67" required aria-describedby="order-phone-error" data-error="Введи номер в формате +7 (999) 123-45-67 или 8 999 123 45 67.">
+          <span class="order-form__error" id="order-phone-error"></span>
+        </div>
+
+        <div class="order-form__field">
+          <label class="field-label" for="order-comment">Комментарий <span class="field-hint">по желанию</span></label>
+          <textarea class="field-control" id="order-comment" name="comment" rows="3" maxlength="300"></textarea>
+        </div>
+
+        <button class="button button--primary" id="order-submit" type="submit" disabled>Подготовить заявку</button>
+        <p class="form-message form-message--error" id="order-error" role="alert"></p>
+        <noscript><p>Для проверки формы включи JavaScript.</p></noscript>
+      </form>
+
+      <aside class="panel" aria-labelledby="order-summary-title">
+        <h2 id="order-summary-title">Товары в заявке</h2>
+        <div id="order-summary" hidden>
+          <ul class="order-items" id="order-items"></ul>
+          <dl class="cart-totals" id="order-totals">
+            <div><dt>Товары</dt><dd data-subtotal></dd></div>
+            <div class="cart-totals__discount" data-discount-row hidden><dt>Скидка 10%</dt><dd data-discount></dd></div>
+            <div class="cart-totals__final"><dt>Итого</dt><dd data-total></dd></div>
+          </dl>
+          <a href="cart.html">Изменить корзину</a>
+        </div>
+        <div id="order-empty" hidden>
+          <p>Корзина пуста. Можно оставить общую заявку или выбрать товары.</p>
+          <a href="catalog.html">Перейти в каталог</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Учебный магазин ShopProject</p>
+      <p>Белячков Артём, ЭФБО-11-25</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Компьютерные аксессуары для работы и учёбы.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Компьютерные аксессуары - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page page--home">
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Компьютерные аксессуары</h1>
+        <p>Клавиатуры, звук и свет для рабочего стола.</p>
+        <a class="button button--primary" href="catalog.html">Открыть каталог</a>
+      </div>
+      <a class="hero__visual" href="product.html?id=8" aria-label="Подставка для ноутбука">
+        <img src="images/laptop-stand.jpg" srcset="images/laptop-stand-small.jpg 480w, images/laptop-stand.jpg 1000w" sizes="(max-width: 760px) 100vw, 46vw" width="1000" height="750" alt="Складная алюминиевая подставка для ноутбука">
+        <span class="hero__caption">Подставка для ноутбука ↗</span>
+      </a>
+    </section>
+
+    <nav class="categories" id="home-categories" aria-label="Категории товаров"></nav>
+
+    <section class="section" aria-labelledby="popular-title">
+      <div class="section__heading">
+        <h2 id="popular-title">Популярные товары</h2>
+        <a href="catalog.html">Весь каталог →</a>
+      </div>
+      <div class="products-grid" id="popular-products"></div>
+      <noscript><p>Для просмотра товаров включи JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Учебный магазин ShopProject</p>
+      <p>Белячков Артём, ЭФБО-11-25</p>
+    </div>
+  </footer>
+  <dialog class="product-preview" id="product-preview" aria-labelledby="preview-title">
+    <form class="preview__close" method="dialog">
+      <button class="text-button" type="submit" autofocus>Закрыть</button>
+    </form>
+    <div class="preview__content">
+      <div id="preview-photo"></div>
+      <div class="preview__details">
+        <h2 id="preview-title"></h2>
+        <p id="preview-description"></p>
+        <p class="product-details__price" id="preview-price"></p>
+        <p class="stock" id="preview-stock"></p>
+        <div id="preview-actions"></div>
+        <a id="preview-link" href="product.html">Все характеристики</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

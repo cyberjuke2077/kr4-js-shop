@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Описание и характеристики компьютерного аксессуара.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Товар - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/product.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <span id="product-crumb" aria-current="page">Товар</span>
+    </nav>
+
+    <article class="product-details" id="product-details" hidden>
+      <div id="product-photo"></div>
+      <div class="product-details__info">
+        <p class="product-details__category" id="product-category"></p>
+        <h1 id="product-title"></h1>
+        <p id="product-description"></p>
+        <p class="product-details__price" id="product-price"></p>
+        <p class="product-details__stock" id="product-stock"></p>
+        <div id="product-actions"></div>
+        <section class="product-details__specs" aria-labelledby="product-specs-title">
+          <h2 id="product-specs-title">Характеристики</h2>
+          <dl id="product-specs"></dl>
+        </section>
+      </div>
+    </article>
+
+    <div class="empty-state" id="product-missing" hidden>
+      <h1>Товар не найден</h1>
+      <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+    </div>
+    <noscript><p>Для просмотра товара включи JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Учебный магазин ShopProject</p>
+      <p>Белячков Артём, ЭФБО-11-25</p>
+    </div>
+  </footer>
+</body>
+</html>

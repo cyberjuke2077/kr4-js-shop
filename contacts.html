@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Контактные данные и ответы на вопросы о заявке.">
+  <link rel="icon" href="images/favicon.png">
+  <title>Контакты - ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a></li>
+          <li><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-current="page">Контакты</span>
+    </nav>
+    <h1>Контакты</h1>
+
+    <div class="shop-layout">
+      <section class="section">
+        <h2>Частые вопросы</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary class="faq__question">Как оформить заявку?</summary>
+            <p class="faq__answer">Добавь товары в корзину, перейди к заявке и заполни контактные поля.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Что происходит после заполнения формы?</summary>
+            <p class="faq__answer">Браузер проверяет поля и показывает подтверждение на странице. Данные остаются в текущей вкладке.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Можно ли заказать отсутствующий товар?</summary>
+            <p class="faq__answer">Добавить в корзину можно товары со статусом «В наличии».</p>
+          </details>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Учебные контакты</h2>
+        <address>
+          <p>Москва</p>
+          <p>+7 (900) 000-00-00</p>
+          <p>info@example.com</p>
+        </address>
+        <a class="button button--primary" href="order.html">Открыть форму заявки</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Учебный магазин ShopProject</p>
+      <p>Белячков Артём, ЭФБО-11-25</p>
+    </div>
+  </footer>
+</body>
+</html>
