@@ -39,9 +39,10 @@ function renderProductPrice(container, product) {
   }
 }
 
-function createProductActions(product) {
+function createProductActions(product, { compare = true } = {}) {
   const actions = createNode('div', 'product-actions');
   actions.dataset.productActions = '';
+  const buttons = createNode('div', 'product-actions__buttons');
   const button = createNode('button', 'button button--primary', 'В корзину');
   button.type = 'button';
   button.dataset.addProduct = product.id;
@@ -50,7 +51,9 @@ function createProductActions(product) {
 
   const feedback = createNode('p', 'product-actions__status');
   feedback.setAttribute('role', 'status');
-  actions.append(button, feedback);
+  buttons.append(button);
+  if (compare) buttons.append(createComparisonButton(product));
+  actions.append(buttons, feedback);
   return actions;
 }
 
@@ -64,8 +67,55 @@ function handleAddToCart(event) {
   feedback.classList.toggle('form-message--error', Boolean(error));
 }
 
+function updateCounter(counter, value) {
+  const label = String(value);
+  if (counter.textContent === label) return;
+  counter.textContent = label;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  counter.getAnimations().forEach((animation) => animation.cancel());
+  counter.animate(
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
+    { duration: 230, easing: 'ease-out' },
+  );
+}
+
+function initSiteMenu() {
+  const header = document.querySelector('.site-header');
+  const menu = document.querySelector('#site-menu');
+  const toggle = document.querySelector('#menu-toggle');
+  const desktop = window.matchMedia('(min-width: 56rem)');
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    menu.hidden = !desktop.matches && !open;
+  }
+
+  function syncLayout() {
+    const focused = document.activeElement;
+    toggle.hidden = desktop.matches;
+    setOpen(!desktop.matches && menu.contains(focused));
+    if (desktop.matches && focused === toggle) menu.querySelector('a').focus();
+  }
+
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target) && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
+  desktop.addEventListener('change', syncLayout);
+  syncLayout();
+}
+
 const cartCount = document.querySelector('[data-cart-count]');
 watchCart((cart) => {
-  cartCount.textContent = getCartTotals(cart).quantity;
+  updateCounter(cartCount, getCartTotals(cart).quantity);
 });
 document.addEventListener('click', handleAddToCart);
+initSiteMenu();

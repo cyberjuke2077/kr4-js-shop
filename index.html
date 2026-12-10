@@ -11,23 +11,28 @@
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/comparison.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/modal.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">К содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
-      <nav aria-label="Основная навигация">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="compare.html">Сравнение <span class="site-nav__count site-nav__count--compare" data-compare-count hidden>0</span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li><a class="site-nav__link" href="order.html">Заявка</a></li>
-          <li><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a></li>
         </ul>
       </nav>
+      <a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="site-nav__count" data-cart-count>0</span></a>
     </div>
   </header>
 
@@ -58,8 +63,38 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p>Учебный магазин ShopProject</p>
-      <p>Белячков Артём, ЭФБО-11-25</p>
+      <div class="site-footer__columns">
+        <div class="site-footer__brand">
+          <a class="site-header__logo site-footer__logo" href="index.html">Shop<span>Project</span></a>
+          <p>Аксессуары для работы и учёбы.</p>
+          <a class="site-footer__catalog-link" href="catalog.html">Открыть каталог <span aria-hidden="true">→</span></a>
+        </div>
+
+        <nav class="site-footer__links" aria-labelledby="footer-catalog">
+          <h2 id="footer-catalog">Каталог</h2>
+          <ul>
+            <li><a href="catalog.html?category=input">Клавиатуры и мыши</a></li>
+            <li><a href="catalog.html?category=audio">Звук</a></li>
+            <li><a href="catalog.html?category=video">Видео и свет</a></li>
+            <li><a href="catalog.html?category=desk">Рабочее место</a></li>
+          </ul>
+        </nav>
+
+        <nav class="site-footer__links" aria-labelledby="footer-help">
+          <h2 id="footer-help">Покупателям</h2>
+          <ul>
+            <li><a href="compare.html">Сравнение товаров</a></li>
+            <li><a href="order.html">Оформление заявки</a></li>
+            <li><a href="contacts.html#help">Частые вопросы</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>Учебный проект - Белячков Артём, ЭФБО-11-25</p>
+        <a class="site-footer__top-link" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
   <dialog class="product-preview" id="product-preview" aria-labelledby="preview-title">

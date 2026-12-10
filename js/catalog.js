@@ -23,7 +23,9 @@ function createProductCard(product, headingTag) {
   preview.dataset.previewProduct = product.id;
   preview.setAttribute('aria-label', `Быстрый просмотр: ${product.title}`);
   preview.setAttribute('aria-haspopup', 'dialog');
-  preview.append(createProductImage(product, 'product-card__image', cardImageSizes));
+  const previewLabel = createNode('span', 'product-card__preview-label', 'Быстрый просмотр');
+  previewLabel.setAttribute('aria-hidden', 'true');
+  preview.append(createProductImage(product, 'product-card__image', cardImageSizes), previewLabel);
 
   const category = createNode('p', 'product-card__category', productCategories[product.category]);
   const heading = createNode(headingTag, 'product-card__title');
