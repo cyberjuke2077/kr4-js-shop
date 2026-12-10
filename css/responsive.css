@@ -20,6 +20,13 @@
   .preview__content { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .site-footer__brand,
   .site-footer__contact { grid-column: auto; }
+  .category-link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon title arrow" "icon count arrow";
+    align-content: center;
+    column-gap: .7rem;
+  }
+  .category-link__icon { margin: 0; }
 }
 
 @media (min-width: 47.5rem) {
@@ -27,8 +34,7 @@
   .site-nav__link { padding-inline: .8rem; }
   .hero { grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); }
   .hero__title { font-size: clamp(2rem, 4.05vw, 3.85rem); }
-  .hero__visual { border-radius: 0 1.25rem 1.25rem 0; }
-  .hero__visual img { min-height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero__visual { aspect-ratio: auto; border-radius: 0 1.25rem 1.25rem 0; }
   .hero__caption { inset: auto 1rem 1rem auto; }
   .categories { margin: 1.3rem 0 2.55rem; }
   .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -60,7 +66,7 @@
 @media (min-width: 63rem) {
   .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero__content { min-height: 25.5rem; }
-  .hero__content .button { padding-inline: 1.25rem; }
+  .categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cart-item { grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; }
   .cart-item__actions { grid-column: auto; }
 }
@@ -107,6 +113,16 @@
   .hero__content > :nth-child(2) { animation-delay: 50ms; }
   .hero__content > :nth-child(3),
   .page--home .categories { animation-delay: 90ms; }
+  .hero__content > :nth-child(4) { animation-delay: 130ms; }
+  .hero__visual img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .hero__visual:focus-within img { transform: scale(1.025); }
+  .category-link, .category-link > .shop-icon { transition: transform .2s ease, border-color .2s ease; }
+  .category-link:focus-visible > .shop-icon,
+  .category-link:hover > .shop-icon { transform: translateX(3px); }
+  @media (hover: hover) {
+    .hero__visual:hover img { transform: scale(1.025); }
+    .category-link:hover { transform: translateY(-2px); }
+  }
   .product-preview::backdrop { transition: background-color .18s ease; }
   .product-card__preview-label { transition: opacity .16s ease, transform .16s ease; }
   .product-card { transition: box-shadow .18s ease, border-color .18s ease; }

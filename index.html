@@ -42,24 +42,34 @@
   <main id="main-content" tabindex="-1" class="page page--home">
     <section class="hero">
       <div class="hero__content">
-        <h1 class="hero__title">Компьютерные аксессуары</h1>
-        <p>Клавиатуры, звук и свет для рабочего стола.</p>
+        <h1 class="hero__title">Собери свой <span>рабочий стол</span></h1>
+        <p>Клавиатуры, наушники, свет и аксессуары для работы и учёбы.</p>
+        <form class="hero-search" role="search" aria-label="Поиск по магазину" action="catalog.html" method="get">
+          <label class="visually-hidden" for="home-search">Название товара</label>
+          <div class="hero-search__field" data-icon="search">
+            <input id="home-search" name="search" type="search" placeholder="Наушники">
+          </div>
+          <button type="submit">Найти</button>
+        </form>
         <div class="hero__actions">
-          <a class="button button--primary" href="catalog.html">Открыть каталог</a>
-          <a class="button hero__secondary" href="bundle.html">Подобрать комплект</a>
+          <a href="catalog.html">Открыть каталог</a>
+          <a href="bundle.html">Подобрать комплект</a>
         </div>
       </div>
-      <a class="hero__visual" href="product.html?id=8" aria-label="Подставка для ноутбука">
-        <img src="images/laptop-stand.jpg" srcset="images/laptop-stand-small.jpg 480w, images/laptop-stand.jpg 1000w" sizes="(min-width: 1248px) 619px, (min-width: 760px) calc((100vw - 48px) / 1.94), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" width="1000" height="750" alt="Складная алюминиевая подставка для ноутбука">
-        <span class="hero__caption">Подставка для ноутбука ↗</span>
-      </a>
+      <div class="hero__visual">
+        <img src="images/headphones-on-desk.jpg" srcset="images/headphones-on-desk-small.jpg 480w, images/headphones-on-desk.jpg 1000w" sizes="(min-width: 1248px) 619px, (min-width: 760px) calc((100vw - 48px) / 1.94), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" width="1000" height="666" fetchpriority="high" alt="Тёмно-синие наушники лежат на освещённом солнцем деревянном столе рядом со светлой клавиатурой.">
+        <a class="hero__caption" href="product.html?id=10">
+          <span>Беспроводные наушники <strong id="hero-price"></strong></span>
+          <span class="hero__caption-arrow" data-icon="arrow"></span>
+        </a>
+      </div>
     </section>
 
     <nav class="categories" id="home-categories" aria-label="Категории товаров"></nav>
 
     <section class="section" aria-labelledby="popular-title">
       <div class="section__heading">
-        <h2 id="popular-title">Популярные товары</h2>
+        <h2 id="popular-title">Выбор магазина</h2>
         <a href="catalog.html">Весь каталог →</a>
       </div>
       <div class="products-grid" id="popular-products"></div>

@@ -108,11 +108,24 @@ function renderCatalog(fields) {
 
 function initCatalog(form) {
   const { search, category, sort, minPrice, maxPrice, availableOnly } = form.elements;
-  const render = () => renderCatalog(form.elements);
   for (const [value, title] of Object.entries(productCategories)) category.append(new Option(title, value));
-  const chosenCategory = new URLSearchParams(location.search).get('category');
-  if (Object.hasOwn(productCategories, chosenCategory)) category.value = chosenCategory;
+  const params = new URLSearchParams(location.search);
+  for (const field of [search, minPrice, maxPrice]) field.value = params.get(field.name) || '';
+  if (Object.hasOwn(productCategories, params.get('category'))) category.value = params.get('category');
+  if (Object.hasOwn(catalogSorters, params.get('sort'))) sort.value = params.get('sort');
+  availableOnly.checked = params.get('availableOnly') === 'on';
 
+  function render() {
+    renderCatalog(form.elements);
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    for (const field of [search, category, sort, minPrice, maxPrice, availableOnly]) {
+      const value = field.type === 'checkbox' && !field.checked ? '' : field.value;
+      if (value) url.searchParams.set(field.name, value);
+      else url.searchParams.delete(field.name);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
   for (const field of [search, minPrice, maxPrice]) field.addEventListener('input', render);
   for (const field of [category, sort, availableOnly]) field.addEventListener('change', render);
   form.addEventListener('submit', (event) => event.preventDefault());
@@ -123,16 +136,24 @@ function initCatalog(form) {
   }
   document.querySelector('#catalog-reset').addEventListener('click', reset);
   document.querySelector('#catalog-clear').addEventListener('click', reset);
-  render();
+  renderCatalog(form.elements);
 }
 
 function renderHomeProducts(grid) {
   const featured = [9, 3, 11, 12].map(findProduct);
   renderProductCards(grid, featured, 'h3');
+  document.querySelector('#hero-price').textContent = formatPrice(findProduct(10).price);
   const categories = document.querySelector('#home-categories');
+  const counter = new Intl.PluralRules('ru');
+  const labels = { one: 'товар', few: 'товара', many: 'товаров', other: 'товара' };
   for (const [value, title] of Object.entries(productCategories)) {
-    const link = createNode('a', 'category-link', title);
+    const count = products.filter((product) => product.category === value).length;
+    const link = createNode('a', 'category-link');
     link.href = `catalog.html?category=${value}`;
+    const symbol = createNode('span', 'category-link__icon');
+    symbol.append(createIcon(value));
+    link.append(symbol, createNode('strong', 'category-link__title', title),
+      createNode('small', 'category-link__count', `${count} ${labels[counter.select(count)]}`), createIcon('arrow'));
     categories.append(link);
   }
 }
