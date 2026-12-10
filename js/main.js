@@ -28,7 +28,7 @@ function createProductImage(product, className, sizes, loading = 'lazy') {
   image.sizes = sizes;
   image.alt = product.alt;
   image.width = 480;
-  image.height = 360;
+  image.height = product.imageHeight || 360;
   image.loading = loading;
   return image;
 }
@@ -92,6 +92,16 @@ function updateCounter(counter, value) {
   if (counter.textContent === label) return;
   counter.textContent = label;
   pulse(counter);
+}
+
+function dismissOnBackdrop(dialog) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const { top, right, bottom, left } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      dialog.close();
+    }
+  });
 }
 
 function initSiteMenu() {

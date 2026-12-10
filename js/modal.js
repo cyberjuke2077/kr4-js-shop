@@ -23,10 +23,4 @@ document.addEventListener('click', (event) => {
   if (product) openPreview(product);
 });
 
-productPreview.addEventListener('click', (event) => {
-  if (event.target !== productPreview) return;
-  const { top, right, bottom, left } = productPreview.getBoundingClientRect();
-  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-    productPreview.close();
-  }
-});
+dismissOnBackdrop(productPreview);

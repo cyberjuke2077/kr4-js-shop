@@ -107,6 +107,8 @@
   .hero__visual,
   .page--home .categories,
   .product-preview[open],
+  .photo-viewer[open],
+  .product-details__image,
   .menu-toggle[aria-expanded="true"] + .site-nav {
     animation: reveal .32s ease-out both;
   }

@@ -1,9 +1,21 @@
-const detailImageSizes = [
-  '(min-width: 1248px) 587px',
-  '(min-width: 760px) calc((100vw - 75px) / 2)',
-  '(min-width: 640px) calc(100vw - 48px)',
-  'calc(100vw - 32px)',
-].join(', ');
+function renderRelatedProducts(product) {
+  const related = products.filter((item) => item.category === product.category
+    && item.id !== product.id && item.isAvailable);
+  if (!related.length) return;
+  const list = document.querySelector('#related-list');
+  for (const item of related) {
+    const row = createNode('li', 'related-item');
+    const image = createProductImage(item, 'related-item__image', '96px');
+    const link = createNode('a', 'related-item__title', item.title);
+    link.href = getProductUrl(item);
+    const info = createNode('div');
+    info.append(link, createNode('strong', 'related-item__price', formatPrice(item.price)));
+    row.append(image, info, createIcon('arrow'));
+    list.append(row);
+  }
+  document.querySelector('#related-catalog').href = `catalog.html?category=${product.category}`;
+  document.querySelector('#related-products').hidden = false;
+}
 
 function renderProductPage(product) {
   document.title = `${product.title} - Порт и Пиксель`;
@@ -16,8 +28,7 @@ function renderProductPage(product) {
   stock.textContent = getProductStatus(product);
   stock.classList.toggle('stock--unavailable', !product.isAvailable);
 
-  const photo = document.querySelector('#product-photo');
-  photo.append(createProductImage(product, 'product-details__image', detailImageSizes, 'eager'));
+  initProductGallery(product);
   document.querySelector('#product-actions').append(createProductActions(product, { favorite: true }));
   const specs = document.querySelector('#product-specs');
   for (const [label, value] of product.specs) {
@@ -28,6 +39,7 @@ function renderProductPage(product) {
     specs.append(row);
   }
   document.querySelector('#product-details').hidden = false;
+  renderRelatedProducts(product);
 }
 
 const selectedId = new URLSearchParams(location.search).get('id');

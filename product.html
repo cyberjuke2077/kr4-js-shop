@@ -14,6 +14,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/comparison.js" defer></script>
   <script src="js/favorites.js" defer></script>
+  <script src="js/gallery.js" defer></script>
   <script src="js/product.js" defer></script>
 </head>
 <body id="top">
@@ -46,7 +47,15 @@
     </nav>
 
     <article class="product-details" id="product-details" hidden>
-      <div id="product-photo"></div>
+      <div id="product-photo">
+        <div class="gallery-frame">
+          <div id="product-main-image"></div>
+          <button type="button" class="gallery-open" id="gallery-open" aria-haspopup="dialog">
+            <span data-icon="expand">Увеличить фото</span>
+          </button>
+        </div>
+        <div class="photo-options" id="photo-options" role="group" aria-label="Выбор фотографии" hidden></div>
+      </div>
       <div class="product-details__info">
         <p class="product-details__category" id="product-category"></p>
         <h1 id="product-title"></h1>
@@ -61,6 +70,14 @@
       </div>
     </article>
 
+    <section class="related" id="related-products" aria-labelledby="related-title" hidden>
+      <div class="section__heading">
+        <h2 id="related-title">Ещё в этой категории</h2>
+        <a id="related-catalog" href="catalog.html">Все товары категории</a>
+      </div>
+      <ul class="related-list" id="related-list"></ul>
+    </section>
+
     <div class="empty-state" id="product-missing" hidden>
       <span class="empty-state__symbol" data-icon="search"></span>
       <h1>Товар не найден</h1>
@@ -68,6 +85,18 @@
     </div>
     <noscript><p>Для просмотра товара включи JavaScript.</p></noscript>
   </main>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-title">
+    <div class="photo-viewer__header">
+      <h2 id="photo-viewer-title"></h2>
+      <form method="dialog"><button class="dialog-close" data-icon="close" type="submit" autofocus>Закрыть</button></form>
+    </div>
+    <div class="photo-viewer__stage" id="viewer-stage" role="region" aria-label="Просмотр фотографии"></div>
+    <div class="photo-viewer__tools">
+      <div class="photo-options" id="viewer-options" role="group" aria-label="Выбор фотографии" hidden></div>
+      <button type="button" class="button button--secondary" id="viewer-zoom" data-icon="expand" aria-pressed="false">Масштаб 2×</button>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
