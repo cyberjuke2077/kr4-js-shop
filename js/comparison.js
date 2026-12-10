@@ -10,7 +10,7 @@ function readComparison() {
       return [...new Set(saved.filter((id) => findProduct(id)))].slice(0, MAX_COMPARISON_PRODUCTS);
     }
   } catch (error) {
-    console.warn('Не удалось прочитать список сравнения ShopProject.', error);
+    console.warn('Не удалось прочитать список сравнения Порт и Пиксель.', error);
   }
   return [];
 }
@@ -20,7 +20,7 @@ function saveComparison(ids) {
     if (ids.length > 0) localStorage.setItem(COMPARISON_KEY, JSON.stringify(ids));
     else localStorage.removeItem(COMPARISON_KEY);
   } catch (error) {
-    console.warn('Не удалось сохранить список сравнения ShopProject.', error);
+    console.warn('Не удалось сохранить список сравнения Порт и Пиксель.', error);
     return 'Не удалось сохранить список сравнения.';
   }
   renderComparison(ids);

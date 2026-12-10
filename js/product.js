@@ -6,7 +6,7 @@ const detailImageSizes = [
 ].join(', ');
 
 function renderProductPage(product) {
-  document.title = `${product.title} - ShopProject`;
+  document.title = `${product.title} - Порт и Пиксель`;
   document.querySelector('#product-crumb').textContent = product.title;
   document.querySelector('#product-title').textContent = product.title;
   document.querySelector('#product-category').textContent = productCategories[product.category];
@@ -35,6 +35,6 @@ const selectedProduct = selectedId === null ? products[0] : findProduct(Number(s
 if (selectedProduct) {
   renderProductPage(selectedProduct);
 } else {
-  document.title = 'Товар не найден - ShopProject';
+  document.title = 'Товар не найден - Порт и Пиксель';
   document.querySelector('#product-missing').hidden = false;
 }

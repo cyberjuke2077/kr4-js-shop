@@ -5,7 +5,7 @@ function readFavorites() {
     const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY));
     if (Array.isArray(saved)) return [...new Set(saved.filter((id) => findProduct(id)))];
   } catch (error) {
-    console.warn('Не удалось прочитать избранное ShopProject.', error);
+    console.warn('Не удалось прочитать избранное Порт и Пиксель.', error);
   }
   return [];
 }
@@ -50,7 +50,7 @@ function saveFavorites(ids) {
     if (ids.length > 0) localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
     else localStorage.removeItem(FAVORITES_KEY);
   } catch (error) {
-    console.warn('Не удалось сохранить избранное ShopProject.', error);
+    console.warn('Не удалось сохранить избранное Порт и Пиксель.', error);
     return 'Не удалось сохранить избранное.';
   }
   renderFavorites(ids);

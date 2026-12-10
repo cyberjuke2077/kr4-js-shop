@@ -7,7 +7,7 @@ function readShopState() {
     const saved = JSON.parse(localStorage.getItem(CART_KEY));
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
   } catch (error) {
-    console.warn('Не удалось прочитать данные ShopProject.', error);
+    console.warn('Не удалось прочитать данные Порт и Пиксель.', error);
   }
   return {};
 }
@@ -34,7 +34,7 @@ function saveCart(cart, orders = readShopState().orders) {
       localStorage.removeItem(CART_KEY);
     }
   } catch (error) {
-    console.warn('Не удалось сохранить корзину ShopProject.', error);
+    console.warn('Не удалось сохранить корзину Порт и Пиксель.', error);
     return 'Не удалось сохранить корзину в этом браузере.';
   }
   window.dispatchEvent(new Event('cartchange'));

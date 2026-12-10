@@ -121,22 +121,23 @@ h2 {
   grid-area: brand;
   display: inline-flex;
   align-items: center;
+  justify-self: start;
+  gap: .45rem;
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -.04em;
-  font-size: 1.45rem;
+  white-space: nowrap;
+  font-size: clamp(1.05rem, 3.8vw, 1.32rem);
   font-weight: 700;
 }
 
-.site-header__logo::before {
-  content: "";
-  width: 1.9rem;
-  height: 1.9rem;
-  margin-inline-end: .6rem;
-  background: url("../images/favicon.png") center / contain no-repeat;
+.site-header__logo img {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
 }
 
-.site-header__logo span { color: var(--muted); }
+.brand-wordmark > span { color: var(--muted); }
 
 .site-nav { grid-area: menu; }
 
@@ -241,7 +242,7 @@ h2 {
 .site-footer__brand { grid-column: 1 / -1; }
 .site-footer__brand p { margin: .55rem 0 1.05rem; }
 .site-footer__logo, .site-footer a:hover { color: var(--white); }
-.site-footer__logo span { color: #bdcfe5; }
+.site-footer__logo .brand-wordmark > span { color: #bdcfe5; }
 .site-footer__catalog-link {
   display: inline-flex;
   gap: .65rem;
@@ -251,7 +252,8 @@ h2 {
 }
 .site-footer__catalog-link:hover { text-decoration: underline; }
 
-.site-footer__links h2 {
+.site-footer__links h2,
+.site-footer__contact h2 {
   margin-bottom: .75rem;
   color: var(--white);
   font-size: 1rem;
@@ -273,6 +275,20 @@ h2 {
   font-size: .92rem;
 }
 .site-footer__links a:hover { text-decoration: underline; }
+
+.site-footer__contact { grid-column: 1 / -1; }
+.shop-contact { display: grid; gap: .55rem; margin: 0; font-style: normal; }
+.shop-contact p { margin: 0; }
+.shop-contact__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.panel .shop-contact { margin-bottom: 1.05rem; }
+.site-footer__contact .shop-contact { font-size: .92rem; }
+.site-footer__contact .shop-contact__phone { color: var(--accent); }
 
 .site-footer__bottom {
   display: flex;
