@@ -16,6 +16,13 @@ function normalizeSearch(value) {
   return value.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е');
 }
 
+function createCardMeta(product) {
+  const meta = createNode('div', 'product-card__meta');
+  meta.append(createNode('span', 'product-card__category', productCategories[product.category]));
+  if (product.isAvailable) meta.append(createNode('span', 'stock-indicator', getProductStatus(product)));
+  return meta;
+}
+
 function createProductCard(product, headingTag) {
   const card = createNode('article', 'product-card');
   card.dataset.productId = product.id;
@@ -32,7 +39,6 @@ function createProductCard(product, headingTag) {
   preview.setAttribute('aria-describedby', image.id);
   preview.append(image, previewLabel);
 
-  const category = createNode('p', 'product-card__category', productCategories[product.category]);
   const heading = createNode(headingTag, 'product-card__title');
   const link = createNode('a', 'product-card__link', product.title);
   link.href = getProductUrl(product);
@@ -42,7 +48,7 @@ function createProductCard(product, headingTag) {
   const price = createNode('p', 'product-card__price');
   renderProductPrice(price, product);
   const details = createNode('div', 'product-card__details');
-  details.append(category, heading, description, price, createProductActions(product));
+  details.append(createCardMeta(product), heading, description, price, createProductActions(product));
   card.append(preview, details, createFavoriteButton(product));
 
   if (!product.isAvailable || product.oldPrice) {
@@ -102,17 +108,57 @@ function renderCatalog(fields) {
   if (Object.hasOwn(catalogSorters, sort.value)) matches.sort(catalogSorters[sort.value]);
 
   renderProductCards(document.querySelector('#catalog-products'), matches, 'h2');
+  document.querySelector('#catalog-title').textContent = productCategories[category.value] || 'Каталог';
   document.querySelector('#catalog-count').textContent = `Найдено: ${matches.length} из ${products.length}`;
   document.querySelector('#catalog-empty').hidden = matches.length > 0;
-  const filtersActive = search.value || category.value || sort.value || minPrice.value || maxPrice.value
-    || availableOnly.checked || minPrice.validity.badInput || maxPrice.validity.badInput;
-  document.querySelector('#catalog-clear').hidden = !filtersActive;
+  const activeCount = [category.value, sort.value, minPrice.value || minPrice.validity.badInput,
+    maxPrice.value || maxPrice.validity.badInput, availableOnly.checked].filter(Boolean).length;
+  document.querySelector('#filter-count').textContent = activeCount ? `(${activeCount})` : '';
+  document.querySelector('#catalog-clear').hidden = !search.value && !activeCount;
+}
+
+function initFilterPanel() {
+  const compact = window.matchMedia('(max-width: 39.99rem)');
+  const panel = document.querySelector('#catalog-advanced');
+  const toggle = document.querySelector('#filter-toggle');
+  let expanded = false;
+  function sync() {
+    if (!compact.matches && document.activeElement === toggle) document.querySelector('#catalog-search').focus();
+    toggle.hidden = !compact.matches;
+    panel.hidden = compact.matches && !expanded;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  }
+  toggle.addEventListener('click', () => {
+    expanded = !expanded;
+    sync();
+  });
+  compact.addEventListener('change', () => {
+    if (compact.matches && panel.contains(document.activeElement)) expanded = true;
+    sync();
+  });
+  sync();
+}
+
+function rememberCatalogFilters(form) {
+  const url = new URL(location.href);
+  const data = new FormData(form);
+  for (const field of form.elements) {
+    if (!field.name) continue;
+    const value = data.get(field.name);
+    if (value) url.searchParams.set(field.name, value);
+    else url.searchParams.delete(field.name);
+  }
+  if (url.protocol === 'file:') {
+    history.replaceState({ ...history.state, catalogQuery: url.search }, '');
+  } else if (url.href !== location.href) {
+    history.replaceState(history.state, '', url);
+  }
 }
 
 function initCatalog(form) {
   const { search, category, sort, minPrice, maxPrice, availableOnly } = form.elements;
   for (const [value, title] of Object.entries(productCategories)) category.append(new Option(title, value));
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(history.state?.catalogQuery ?? location.search);
   for (const field of [search, minPrice, maxPrice]) field.value = params.get(field.name) || '';
   if (Object.hasOwn(productCategories, params.get('category'))) category.value = params.get('category');
   if (Object.hasOwn(catalogSorters, params.get('sort'))) sort.value = params.get('sort');
@@ -120,14 +166,7 @@ function initCatalog(form) {
 
   function render() {
     renderCatalog(form.elements);
-    if (location.protocol === 'file:') return;
-    const url = new URL(location.href);
-    for (const field of [search, category, sort, minPrice, maxPrice, availableOnly]) {
-      const value = field.type === 'checkbox' && !field.checked ? '' : field.value;
-      if (value) url.searchParams.set(field.name, value);
-      else url.searchParams.delete(field.name);
-    }
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    rememberCatalogFilters(form);
   }
   for (const field of [search, minPrice, maxPrice]) field.addEventListener('input', render);
   for (const field of [category, sort, availableOnly]) field.addEventListener('change', render);
@@ -139,6 +178,7 @@ function initCatalog(form) {
   }
   document.querySelector('#catalog-reset').addEventListener('click', reset);
   document.querySelector('#catalog-clear').addEventListener('click', reset);
+  initFilterPanel();
   renderCatalog(form.elements);
 }
 

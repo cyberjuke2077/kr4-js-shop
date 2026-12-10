@@ -46,49 +46,57 @@
       <span aria-current="page">Каталог</span>
     </nav>
     <div class="section__heading page-heading">
-      <h1 class="page-title">Каталог</h1>
+      <h1 class="page-title" id="catalog-title">Каталог</h1>
       <a href="bundle.html">Подобрать комплект →</a>
     </div>
 
     <form class="catalog-controls" id="catalog-filters" role="search" aria-label="Поиск и фильтрация товаров">
       <div>
         <label class="field-label" for="catalog-search">Поиск по названию</label>
-        <input class="field-control" id="catalog-search" name="search" type="search" autocomplete="off" placeholder="Например, клавиатура">
+        <div class="catalog-search-field" data-icon="search">
+          <input class="field-control" id="catalog-search" name="search" type="search" autocomplete="off" placeholder="Например, клавиатура">
+        </div>
       </div>
-      <div>
-        <label class="field-label" for="catalog-category">Категория</label>
-        <select class="field-control" id="catalog-category" name="category">
-          <option value="">Все категории</option>
-        </select>
-      </div>
-      <div>
-        <label class="field-label" for="catalog-sort">Сортировка</label>
-        <select class="field-control" id="catalog-sort" name="sort">
-          <option value="">По умолчанию</option>
-          <option value="price-asc">Сначала дешевле</option>
-          <option value="price-desc">Сначала дороже</option>
-          <option value="title">По названию</option>
-        </select>
-      </div>
-      <div class="catalog-controls__options">
-        <fieldset class="catalog-prices">
-          <legend class="field-label">Цена, ₽</legend>
-          <div class="catalog-prices__fields">
-            <label>
-              <span class="field-label">От</span>
-              <input class="field-control" id="catalog-min-price" name="minPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
-            </label>
-            <label>
-              <span class="field-label">До</span>
-              <input class="field-control" id="catalog-max-price" name="maxPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
-            </label>
-          </div>
-        </fieldset>
-        <label class="catalog-available">
-          <input type="checkbox" name="availableOnly">
-          <span>Только в наличии</span>
-        </label>
-        <p class="form-message form-message--error" id="catalog-price-error" role="status"></p>
+      <button class="catalog-filter-toggle" id="filter-toggle" type="button" aria-controls="catalog-advanced" aria-expanded="true" hidden>
+        <span data-icon="filters">Фильтры и сортировка</span>
+        <span id="filter-count"></span><span class="filter-chevron" data-icon="chevron"></span>
+      </button>
+      <div class="catalog-controls__fields" id="catalog-advanced">
+        <div>
+          <label class="field-label" for="catalog-category">Категория</label>
+          <select class="field-control" id="catalog-category" name="category">
+            <option value="">Все категории</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="catalog-sort">Сортировка</label>
+          <select class="field-control" id="catalog-sort" name="sort">
+            <option value="">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="title">По названию</option>
+          </select>
+        </div>
+        <div class="catalog-controls__options">
+          <fieldset class="catalog-prices">
+            <legend class="field-label">Цена, ₽</legend>
+            <div class="catalog-prices__fields">
+              <label>
+                <span class="field-label">От</span>
+                <input class="field-control" id="catalog-min-price" name="minPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
+              </label>
+              <label>
+                <span class="field-label">До</span>
+                <input class="field-control" id="catalog-max-price" name="maxPrice" type="number" min="0" step="any" inputmode="decimal" aria-describedby="catalog-price-error">
+              </label>
+            </div>
+          </fieldset>
+          <label class="catalog-available">
+            <input type="checkbox" name="availableOnly">
+            <span>Только в наличии</span>
+          </label>
+          <p class="form-message form-message--error" id="catalog-price-error" role="status"></p>
+        </div>
       </div>
     </form>
 

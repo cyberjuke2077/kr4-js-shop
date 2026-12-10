@@ -16,6 +16,7 @@
 @media (min-width: 40rem) {
   :root { --page-gutter: 1.5rem; }
   .catalog-controls { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .catalog-controls__fields { display: contents; }
   .catalog-controls__options { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: end; }
   .preview__content { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .site-footer__brand,
@@ -103,6 +104,10 @@
     animation: confirm-tick .28s ease-out;
   }
   .menu-toggle span::before, .menu-toggle span::after { transition: transform .18s ease; }
+  .filter-chevron { transition: transform .2s ease; }
+  @media (max-width: 39.99rem) {
+    .catalog-controls__fields:not([hidden]) { animation: reveal .2s ease-out; }
+  }
   .hero__content > *,
   .hero__visual,
   .page--home .categories,

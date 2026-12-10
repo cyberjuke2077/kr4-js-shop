@@ -15,6 +15,8 @@ const iconPaths = {
   desk: 'M2.5 12.5h19 M5 12.5v7 M19 12.5v7 M6.5 4h11v6h-11z M12 10v2.5',
   arrow: 'M4 12h15m-6-6 6 6-6 6',
   expand: 'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5',
+  filters: 'M3 7h3m5 0h10 M3 17h10m5 0h3 M6 4.5h5v5H6z M13 14.5h5v5h-5z',
+  chevron: 'm6 9 6 6 6-6',
 };
 
 function createIcon(name) {

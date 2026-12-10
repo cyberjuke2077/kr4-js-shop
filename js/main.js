@@ -35,8 +35,10 @@ function createProductImage(product, className, sizes, loading = 'lazy') {
 
 function renderProductPrice(container, product) {
   container.textContent = formatPrice(product.price);
-  if (product.oldPrice) {
-    container.append(createNode('s', 'old-price', formatPrice(product.oldPrice)));
+  if (product.oldPrice > product.price) {
+    container.prepend(createNode('span', 'visually-hidden', 'Цена со скидкой '));
+    container.append(createNode('span', 'visually-hidden', ' Прежняя цена '),
+      createNode('s', 'old-price', formatPrice(product.oldPrice)));
   }
 }
 
